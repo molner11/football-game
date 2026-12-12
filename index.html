@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Футбол Онлайн — Турниры и Награды</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="top-bar">
+    <button class="top-bar-btn" onclick="goHome()">&#10094;</button>
+    <div class="online-pill">
+      <span class="online-dot"></span>
+      <span>Онлайн: <b id="ui-total-online">1 428</b></span>
+    </div>
+    <button class="top-bar-btn" onclick="openProfileModal()">🏆</button>
+  </div>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="home-screen" class="screen active">
+    <div class="profile-bar" onclick="openProfileModal()">
+      <div class="player-info">
+        <span>👤</span>
+        <span id="ui-nick">Ярослав</span>
+        <span id="ui-sticker"></span>
+      </div>
+      <div class="rank-badge" id="ui-rank">Бронза (1000)</div>
+    </div>
+
+    <div class="game-logo">
+      <div class="logo-goal"></div>
+      <div class="logo-ball">⚽</div>
+    </div>
+
+    <h1 class="title">Футбол</h1>
+    <p class="subtitle">
+      Стик — бег. «Удар»: тап — пас, держи — сильный удар. «Рывок» — отбор.<br>
+      Кто первым забьёт 3 — победил!
+    </p>
+
+    <div class="mode-selector">
+      <div class="mode-card active" id="mode-1v1" onclick="selectMode(1)">
+        <div class="dots"><span class="dot blue"></span><span class="dot orange"></span></div>
+        <div class="mode-label">1 на 1</div>
+      </div>
+      <div class="mode-card" id="mode-2v2" onclick="selectMode(2)">
+        <div class="dots"><span class="dot blue"></span><span class="dot blue"></span><span class="dot orange"></span><span class="dot orange"></span></div>
+        <div class="mode-label">2 на 2</div>
+      </div>
+    </div>
+
+    <button class="btn btn-yellow" onclick="startMatchmaking('ranked')">Играть</button>
+    <button class="btn btn-white" onclick="openFriendsRoom()">Позвать друга</button>
+
+    <div class="tournaments-box">
+      <div class="tournaments-header">
+        <span>🏆 ТУРНИРЫ (ПРИОРИТЕТ: 🌍 &gt; 👑 &gt; 🏆)</span>
+        <span style="color:#2563eb; cursor:pointer;" onclick="openProfileModal()">Награды &#10095;</span>
+      </div>
+      <div id="tournaments-list"></div>
+    </div>
+  </div>
+  <!-- ЭКРАН ЛОББИ -->
+  <div id="lobby-screen" class="screen">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+      <div class="game-logo" style="width:52px; height:52px; margin:0; border-radius:14px;">
+        <div class="logo-goal" style="width:32px; height:22px;"></div>
+        <div class="logo-ball" style="font-size:18px;">⚽</div>
+      </div>
+      <div>
+        <div style="font-weight:900; font-size:19px; color:var(--text-main);" id="lobby-title">Футбол</div>
+        <div style="font-size:12.5px; color:var(--text-muted);" id="lobby-subtitle">Ищем игроков онлайн</div>
+      </div>
+    </div>
+
+    <div id="tournament-bracket-bar" class="bracket-pill-bar" style="display:none;">
+      <span id="bracket-players-info">Участников: 256</span>
+      <button onclick="openBracketModal()" style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:8px; padding:4px 8px; font-weight:800; cursor:pointer;">Сетка 📊</button>
+    </div>
+
+    <div class="teams-grid" id="lobby-teams"></div>
+
+    <p style="text-align:center; font-size:13px; font-weight:700; color:var(--text-main); margin-bottom:14px;" id="lobby-timer-text">
+      Старт через 5 с • кого не найдём — сыграют боты
+    </p>
+
+    <div id="friends-actions" style="display:none;">
+      <button class="btn btn-yellow" onclick="copyInviteLink()">Позвать друзей</button>
+      <button class="btn btn-white" onclick="copyInviteLink()">Скопировать ссылку</button>
+      <button class="btn btn-blue" onclick="launchGame()">Начать игру</button>
+    </div>
+
+    <button class="btn btn-white" onclick="cancelMatchmaking()">Отмена</button>
+  </div>
+
+  <!-- ИГРОВОЕ ПОЛЕ -->
+  <div id="game-screen" class="screen">
+    <canvas id="gameCanvas"></canvas>
+    <div class="hud-top">
+      <button class="hud-btn" onclick="quitMatch()">✕</button>
+      <div class="scoreboard">
+        <span class="score-blue" id="hud-score-blue">0</span>
+        <div class="timer-box">
+          <div class="timer-val" id="hud-timer">3:00</div>
+          <div class="timer-sub" id="hud-stage">до 3 голов</div>
+        </div>
+        <span class="score-orange" id="hud-score-orange">0</span>
+      </div>
+      <button class="hud-btn" id="btn-sound" onclick="toggleSound()">🔊</button>
+    </div>
+    <div id="countdown-overlay">3</div>
+    <div class="controls-layer">
+      <div id="joystick-zone"><div id="joystick-knob"></div></div>
+      <button id="btn-dash" onclick="triggerDash()"><span style="font-size:16px;">&#8614;</span>РЫВОК</button>
+      <button id="btn-kick">УДАР</button>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-card" id="modal-content"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
